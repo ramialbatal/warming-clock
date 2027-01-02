@@ -90,7 +90,20 @@ html[data-embed] .embed-credit { margin-top: 4px; }
 .deg-line.limit em { color: #ffd166; font-weight: 700; }
 
 /* The cover on small screens: everything on one screen, without scrolling */
-@media (orientation: portrait) and (max-width: 640px) and (max-height: 700px) { .degrees .ac-plot { height: 64px; } }
+@media (orientation: portrait) and (max-width: 640px) and (max-height: 820px) {   /* with room to spare: fonts differ between phones */
+  .degrees .ac-plot { height: 84px; }
+  .cover .hero { padding-block: 12px 8px; }
+  .cover .hero .label { font-size: .88rem; }
+  .cover .hero .unit { margin-bottom: 0; font-size: .9rem; line-height: 1.35; }
+  .cover .thermo { margin: 10px auto 22px; height: 14px; }
+}
+@media (orientation: portrait) and (max-width: 640px) and (max-height: 700px) {
+  .degrees .ac-plot { height: 50px; }
+  .degrees .deg-line:not(.limit) em { display: none; }
+  .cover .answer { padding-block: 12px; }
+  .cover .answer-chart { margin-top: 8px; }
+  .cover .answer-text { font-size: .95rem; line-height: 1.4; margin-top: 6px; }
+}
 @media (orientation: portrait) and (max-width: 640px) and (max-height: 620px) { .degrees .ac-plot { height: 44px; } .deg-line:not(.limit) em { display: none; } .cover .thermo { margin: 8px auto 20px; height: 12px; } }
 @media (orientation: portrait) and (max-width: 400px) and (max-height: 620px) { .cover .hero .label { font-size: .85rem; } .cover .answer-text { font-size: .9rem; line-height: 1.35; } }
 @media (orientation: landscape) and (max-height: 500px) { .cover .thermo { margin: 4px auto 18px; height: 10px; } .cover .hero .label, .cover .hero .unit { margin: 0; font-size: .82rem; } .cover .answer-chart { display: none; } }
