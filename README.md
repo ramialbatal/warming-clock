@@ -45,15 +45,15 @@ All fetched live in the browser from [Our World in Data](https://ourworldindata.
 
 ```sh
 npm run serve        # then open http://localhost:8000
-npm install          # dev tools only: TypeScript checker, Playwright, clock-core (types and tests)
+npm install          # dev tools only: TypeScript checker, Playwright, data-story-kit (types and tests)
 npm run check        # house style + types + unit tests
 npx playwright install chromium   # once, for the smoke test
 npm run smoke        # real browser, real data, desktop and phone, every language and the widget
 ```
 
 Settings live in `js/config.js`, calculations in `js/model.js` (unit tested), page code in `js/app.js`, the picture behind the header in `js/scene.js`. Shared helpers
-and styles come from [clock-core](https://github.com/ramialbatal/clock-core), pinned to an exact commit in `index.html` and `package.json`.
-How the clocks are built, lessons learned and rules for new code: [developer notes](https://github.com/ramialbatal/clock-core/tree/main/docs).
+and styles come from [data-story-kit](https://github.com/ramialbatal/data-story-kit), pinned to an exact commit in `index.html` and `package.json`.
+How the clocks are built, lessons learned and rules for new code: [developer notes](https://github.com/ramialbatal/data-story-kit/tree/main/docs).
 
 ## Contributing
 

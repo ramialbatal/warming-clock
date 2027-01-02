@@ -2,9 +2,9 @@
 /**
  * Global Warming Tracker: the picture behind the top of the page. A blazing sun in a washed-out, overheated sky, dry hills,
  * a bare tree, cracked ground, heat shimmering over the land and wildfire smoke on the horizon. Drawn with a 2D
- * canvas; clock-core's startScene runs it (see app.js).
+ * canvas; data-story-kit's startScene runs it (see app.js).
  */
-import { seeded } from "clock-core";
+import { seeded } from "data-story-kit";
 
 /** @typedef {[number, number, number]} RGB */
 /** @param {RGB} c @param {number} [a] */
@@ -26,7 +26,7 @@ function softDot() {
 
 /**
  * Build the warming scene.
- * @returns {import("clock-core").Scene}
+ * @returns {import("data-story-kit").Scene}
  */
 export function warmingScene() {
   const dot = softDot();
