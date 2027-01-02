@@ -5,7 +5,7 @@
  *
  * Sections: Data · Page (render) · Boot.
  */
-import * as C from "clock-core";
+import * as C from "data-story-kit";
 import CFG from "./config.js";
 import actions from "./actions.js";
 import { monthlySeries, last12, annualMeans, warmingTrend, crossingYear, hottestYears, countryEntry, splitTime } from "./model.js";

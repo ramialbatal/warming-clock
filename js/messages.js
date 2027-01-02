@@ -5,13 +5,13 @@
  * sentence. Keep them short, concrete and free of jargon; numbers and method details belong behind "More".
  * Temperatures are compared as displayed (two decimals for the world, one for countries).
  */
-import { shown, shownSign, fmt, message, t, addStrings, isRtl } from "clock-core";
+import { shown, shownSign, fmt, message, t, addStrings, isRtl } from "data-story-kit";
 import en from "./i18n/en.js";
 
 addStrings("en", en);   // the English words; app.js adds the visitor's language on top
 
-/** @typedef {import("clock-core").Tone} Tone */
-/** @typedef {import("clock-core").Message} Message */
+/** @typedef {import("data-story-kit").Tone} Tone */
+/** @typedef {import("data-story-kit").Message} Message */
 
 /** Kept as one left-to-right piece inside right-to-left text, so the sign stays in front. @param {string} s */
 const iso = (s) => (isRtl() ? `\u2066${s}\u2069` : s);
