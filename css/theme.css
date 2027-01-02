@@ -1,4 +1,4 @@
-/* Warming Clock: colours and page-specific styles (loaded after clock-core.css) */
+/* Global Warming Tracker: colours and page-specific styles (loaded after clock-core.css) */
 :root { --accent: #ff5a36; --accent-2: #ffb38a; --tint: #2b1408; --glow: rgba(255,90,54,.35); --on-accent: #1c0803; }
 
 /* The thermometer: from 0 to 2.5°C, filled to the last 12 months, with the two Paris limits marked */

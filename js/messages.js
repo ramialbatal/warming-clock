@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Warming Clock: the plain-language messages shown to visitors. Pure functions, unit tested.
+ * Global Warming Tracker: the plain-language messages shown to visitors. Pure functions, unit tested.
  * Every message has a tone ("ok", "warn" or "bad": green, amber or red), a short title and, where useful, one
  * sentence. Keep them short, concrete and free of jargon; numbers and method details belong behind "More".
  * Temperatures are compared as displayed (two decimals for the world, one for countries).
