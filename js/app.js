@@ -1,16 +1,19 @@
 // @ts-check
 /**
- * Global Warming Tracker: loads the data, renders the page and runs the countdown.
- * Calculations live in model.js (pure, tested); settings in config.js; the picture behind the header in scene.js.
+ * Global Warming Tracker: loads the data, renders the page and runs the story.
+ * Calculations live in model.js (pure, tested); settings in config.js; the picture behind the header in scene.js,
+ * the story's pictures in story.js.
  *
- * Sections: Data · Page (render) · Boot.
+ * Sections: Data · Page (render) · Story · Boot.
  */
 import * as C from "data-story-kit";
 import CFG from "./config.js";
 import actions from "./actions.js";
-import { monthlySeries, last12, annualMeans, warmingTrend, crossingYear, hottestYears, countryEntry, splitTime } from "./model.js";
-import { headline, limitStatus, hottestStatus, countryBadge, deg, limitText } from "./messages.js";
+import sources from "./sources.js";
+import { monthlySeries, last12, annualMeans, warmingTrend, crossingYear, hottestYears, countryEntry } from "./model.js";
+import { headline, limitStatus, hottestStatus, countryBadge, deg, limitText, guessComment } from "./messages.js";
 import { warmingScene } from "./scene.js";
+import { storyPicture } from "./story.js";
 
 const { YEAR, fmt, setText, escapeHtml, t } = C;
 /** @param {string} id */
@@ -54,7 +57,8 @@ function render(data) {
   const cross15 = crossingYear(trend, safe), cross20 = crossingYear(trend, upper);
 
   // The answer and the thermometer
-  C.showAnswer(headline(level, recent.value, cross15, safe));
+  const years = Object.keys(annual).map(Number).sort((a, b) => a - b);
+  C.showAnswer(headline(level, recent.value, cross15, safe, now), C.promiseChart({ from: years[0], to: years[years.length - 1], real: years.map((y) => [y, annual[y]]) }));
   C.fill("latest", monthName(recent.to));
   setText($("world-temp"), C.digits(deg(recent.value)), true);
   $("world-span").textContent = t("a.recent", { from: monthName(recent.from), to: monthName(recent.to) });
@@ -68,12 +72,6 @@ function render(data) {
   $("d-prev").textContent = recent.prev == null ? t("a.na") : deg(recent.prev);
   $("d-level").textContent = deg(level);
   $("d-rate").textContent = deg(trend.slope * 10);
-
-  // The countdown: to the next Paris limit that long-term warming hasn't reached
-  const next = cross15 != null && cross15 > now ? { limit: safe, at: cross15 } : cross20 != null && cross20 > now ? { limit: upper, at: cross20 } : null;
-  const msAt = (/** @type {number} */ fy) => Date.UTC(Math.floor(fy), 0, 1) + (fy - Math.floor(fy)) * C.msPerYear(Math.floor(fy));
-  $("count-label").textContent = next ? t("a.count.label", { limit: limitText(next.limit) })
-    : t("a.count.passed", { limit: limitText(safe), year: Math.floor(/** @type {number} */ (cross15)) });
 
   // Where we stand
   const hot = hottestYears(annual);
@@ -122,19 +120,26 @@ function render(data) {
   sortSel.onchange = sortCards;
   sortCards();
   C.wireShowAll(grid, $("show-all"), cards.length);
-
-  // The live countdown, every second
-  C.startTicker((ms) => {
-    if (!next) { setText($("count"), ""); return; }
-    const p = splitTime((msAt(next.at) - ms) / 1000);
-    const two = (/** @type {number} */ n) => String(n).padStart(2, "0");
-    // Each number stays left to right inside its words, so Arabic reads "2 سنة" and "20:15:18" the right way round
-    const num = (/** @type {string} */ x) => `<bdi dir="ltr">${C.digits(x)}</bdi>`;
-    const sep = C.isRtl() ? "، " : ", ";
-    setText($("count"), [t("a.count.y", { n: num(String(p.y)) }), t("a.count.d", { n: num(String(p.d)) }), num(`${two(p.h)}:${two(p.m)}:${two(p.s)}`)]
-      .map((x) => `<span class="seg">${x}</span>`).join(sep), true);
-  }, 2);
 }
+
+// ---- Story -------------------------------------------------------------------------------
+const startStory = C.once(async () => {
+  const box = $("story"), S = CFG.story, { data } = await loadData();
+  const annual = annualMeans(data.months, CFG.offset);
+  const picture = storyPicture(/** @type {HTMLElement} */ (box.querySelector(".story-picture")), { story: S, annual, level: warmingTrend(annual, CFG.trendYears).at(C.tYears()), deg });
+  const guess = /** @type {HTMLInputElement} */ ($("guess")), real = Math.round(S.hotDays.at15);
+  const showGuess = () => { $("guess-out").textContent = t("story.times", { n: guess.valueAsNumber }); picture.setGuess(guess.valueAsNumber); };
+  guess.addEventListener("input", showGuess);
+  showGuess();
+  const check = () => {
+    $("guess-real").textContent = t("story.about", { n: real });
+    $("guess-comment").textContent = `${t("story.said", { n: guess.valueAsNumber })} ${guessComment(guess.valueAsNumber, real)}`;
+    $("guess-ask").hidden = true;
+    $("guess-answer").hidden = false;
+    picture.reveal();
+  };
+  return C.startStory(box, picture.show, { onCheck: check, onEnd: deck.numbers });
+});
 
 // ---- Boot --------------------------------------------------------------------------------
 async function show() {
@@ -143,9 +148,9 @@ async function show() {
     render(data);
     $("fetched-at").textContent = fetchedAt.toLocaleString(C.locale());
     C.setState("ready");
+    startStory().catch((err) => console.error("The story is unavailable:", err));   // the page works without it
   } catch (err) {
     console.error(err);
-    C.stopTicker();
     C.setState("error", err instanceof Error ? err.message : String(err));
   }
 }
@@ -157,5 +162,7 @@ C.wireEmbed(document.querySelector("footer.foot"));
 C.wireActions(actions);
 C.startScene(document.querySelector("canvas.scene"), warmingScene(), { groundAt: document.querySelector("header.top") });
 C.wireHelp();
+C.wireSources(sources);
+const deck = C.startDeck(() => async () => (await startStory()).open(), $("countries-title"));
 C.fill("year", YEAR);
 show();

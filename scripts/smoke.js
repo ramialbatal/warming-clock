@@ -1,6 +1,6 @@
 // End-to-end smoke test: serves this repository locally, opens the page in headless Chromium at desktop
 // and phone width, and checks that real data loads, counters tick, verdicts show, the header picture paints,
-// nothing scrolls sideways, no em or en dashes reach the page, and no errors or warnings appear in the console.
+// the cover and the story work, nothing scrolls sideways, no em or en dashes reach the page, and no errors or warnings appear in the console.
 // Settings come from the "smoke" field in package.json.
 //
 //   npm run smoke                        uses the pinned data-story-kit release from jsDelivr
@@ -90,6 +90,65 @@ for (const { query, hash, lang } of runs) {
       return !!px && px[3] > 0;
     });
     if (!painted) failures.push(`${name}: the header picture (canvas.scene) did not paint`);
+    // The cover fills one screen without scrolling, and shows its buttons.
+    const cover = await page.evaluate(() => ({ on: document.documentElement.classList.contains("cover"), over: document.documentElement.scrollHeight - innerHeight }));
+    if (!cover.on || cover.over > 1) failures.push(`${name}: the cover is missing or needs ${cover.over}px of scrolling`);
+    const coverNext = page.locator(".deck-nav .story-next"), coverBottom = (await coverNext.boundingBox())?.y;
+    await coverNext.click();
+    await page.waitForFunction(() => document.querySelector("#story[open]") || document.documentElement.classList.contains("numbers"));
+    // The story, if this view has one: a presentation where "Next" never moves, every step fits without scrolling,
+    // the quiz gets an answer, "Back" goes back (from the first step to the cover), and the last step leads to the numbers.
+    if (await page.locator("#story").isVisible()) {
+      await page.click("#story .story-back");
+      if (await page.locator("#story").isVisible()) failures.push(`${name}: Back on the first step does not return to the cover`);
+      await coverNext.click();
+      await page.waitForSelector("#story[open]");
+      if ((await page.locator("#story .story-next").boundingBox())?.y !== coverBottom) failures.push(`${name}: Next moves between the cover and the story`);
+      const next = page.locator("#story .story-next"), total = await page.locator("[data-step]:not([hidden])").count();
+      const look = () => page.evaluate(() => {
+        const dlg = /** @type {HTMLElement} */ (document.querySelector("#story"));
+        const on = /** @type {HTMLElement} */ (document.querySelector("[data-step].on")), b = /** @type {HTMLElement} */ (document.querySelector("#story .story-next")).getBoundingClientRect();
+        const c = /** @type {HTMLCanvasElement} */ (document.querySelector(".story-picture canvas") ?? document.createElement("canvas"));
+        const html = /** @type {HTMLElement} */ (document.querySelector(".story-picture .pic-html")), charted = html.offsetHeight > 60 && html.children.length > 0;
+        const pixels = Object.assign(document.createElement("canvas"), { width: 60, height: 60 }).getContext("2d", { willReadFrequently: true });
+        if (c.isConnected) pixels?.drawImage(c, 0, 0, 60, 60);   // a small copy, so reading it does not slow the real one
+        return { id: on.dataset.step, wait: "wait" in on.dataset, over: dlg.scrollHeight - dlg.clientHeight, right: Math.round(b.right), left: Math.round(b.left), bottom: Math.round(b.bottom), high: innerHeight,
+          drawn: charted || (!!c.width && !!pixels?.getImageData(0, 0, 60, 60).data.some((v) => v > 0)), text: on.innerText };
+      });
+      let bottom = 0;
+      for (let i = 0; i < total; i++) {
+        await page.waitForTimeout(400);
+        let s = await look();
+        const fits = () => { if (s.over > 1) failures.push(`${name}: story step "${s.id}" needs ${s.over}px of scrolling`); };
+        fits();
+        bottom ||= s.bottom;
+        if (s.bottom !== bottom || s.bottom > s.high) failures.push(`${name}: the story's Next button moved on step "${s.id}"`);
+        if (!s.drawn) failures.push(`${name}: the story's picture did not paint on step "${s.id}"`);
+        if (DASH.test(s.text)) failures.push(`${name}: em or en dash in story step "${s.id}"`);
+        if (s.wait) {
+          await next.click();
+          s = await look();
+          fits();
+          if (s.wait || !(await page.locator("#guess-answer p").first().innerText()).trim()) failures.push(`${name}: the story's quiz has no answer`);
+        }
+        if (i === 1) {
+          await page.click("#story .story-back");
+          if ((await look()).id === s.id) failures.push(`${name}: the story's Back button does not go back`);
+          await next.click();
+        }
+        await next.click();
+      }
+      if (await page.locator("#story").isVisible()) failures.push(`${name}: the story did not close after its last step`);
+    }
+    if (!await page.evaluate(() => document.documentElement.classList.contains("numbers"))) failures.push(`${name}: "All the numbers" did not open`);
+    // The numbers page says there is more below, and the button leaves once the countries are on the screen.
+    await page.waitForTimeout(400);   // the button hides at once if the countries already show
+    if (await coverNext.isVisible()) {
+      await coverNext.click();
+      await page.waitForTimeout(1200);
+      const top = await page.evaluate(() => document.getElementById("countries-title")?.getBoundingClientRect().top ?? 9999);
+      if (top < 0 || top > Number(h) * 0.65 || await coverNext.isVisible()) failures.push(`${name}: "See the countries" did not lead to the countries (${Math.round(top)}px)`);
+    } else if (await page.evaluate(() => (document.getElementById("countries-title")?.getBoundingClientRect().top ?? 9999) > innerHeight * 0.7)) failures.push(`${name}: nothing says that the countries are below`);
     const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
     if (scrollW > Number(w)) failures.push(`${name}: page is ${scrollW}px wide (horizontal scroll)`);
     const text = await page.evaluate(() => document.title + "\n" + document.body.innerText);

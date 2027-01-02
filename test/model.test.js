@@ -1,7 +1,7 @@
 // Unit tests for the Global Warming Tracker calculations. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { monthlySeries, last12, annualMeans, warmingTrend, crossingYear, hottestYears, countryEntry, splitTime } from "../js/model.js";
+import { monthlySeries, last12, annualMeans, warmingTrend, crossingYear, hottestYears, countryEntry, aroundYear } from "../js/model.js";
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} vs ${b}`);
 /** Months from a list of [year, month, value] */
@@ -52,7 +52,8 @@ test("countryEntry uses the latest complete year and finds the hottest", () => {
   assert.equal(countryEntry({ 2026: 1 }, 2026), null);
 });
 
-test("splitTime for the countdown", () => {
-  assert.deepEqual(splitTime(365.25 * 86400 + 2 * 86400 + 3 * 3600 + 4 * 60 + 5), { y: 1, d: 2, h: 3, m: 4, s: 5 });
-  assert.deepEqual(splitTime(-5), { y: 0, d: 0, h: 0, m: 0, s: 0 });
+test("aroundYear: to the nearest five years, never in the past", () => {
+  assert.equal(aroundYear(2029.1, 2027), 2030);
+  assert.equal(aroundYear(2047.4, 2027), 2045);
+  assert.equal(aroundYear(2027.2, 2027.1), 2028);   // the nearest five would be 2025
 });

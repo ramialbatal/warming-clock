@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="meta.title">Global Warming Tracker: How Close Are We to the Paris Limits?</title>
-  <meta name="description" data-i18n-attr="content:meta.description" content="How much hotter is the world than before industry? The latest global temperature from Copernicus, against the Paris limits of 1.5°C and 2°C, with a live countdown and every country.">
+  <meta name="description" data-i18n-attr="content:meta.description" content="How much hotter is the world than before industry? The latest global temperature from Copernicus, against the Paris limits of 1.5°C and 2°C, what it means and how we know.">
   <meta name="keywords" content="global warming, climate change, global temperature, 1.5 degrees, Paris Agreement, temperature anomaly, Copernicus, heatwaves, warming tracker">
   <!-- Languages: English at the plain address, the others with ?lang=. The script below picks the language before
        the first paint (?lang=, then the visitor's last choice, then the browser), sets <html lang dir>, points the
@@ -42,7 +42,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI for things that matter">
   <meta property="og:title" content="Global Warming Tracker: How Close Are We to the Paris Limits?">
-  <meta property="og:description" content="The latest global temperature against the Paris limits of 1.5°C and 2°C, with a live countdown and every country.">
+  <meta property="og:description" content="The latest global temperature against the Paris limits of 1.5°C and 2°C, what it means and how we know.">
   <meta property="og:url" content="https://ramialbatal.github.io/global-warming-tracker/">
   <meta property="og:image" content="https://ramialbatal.github.io/global-warming-tracker/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -50,7 +50,7 @@
   <meta property="og:image:alt" content="Global Warming Tracker showing how much hotter the world is than before industry">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Global Warming Tracker: How Close Are We to the Paris Limits?">
-  <meta name="twitter:description" content="The latest global temperature against the Paris limits of 1.5°C and 2°C, with a live countdown and every country.">
+  <meta name="twitter:description" content="The latest global temperature against the Paris limits of 1.5°C and 2°C, what it means and how we know.">
   <meta name="twitter:image" content="https://ramialbatal.github.io/global-warming-tracker/img/og-image.png">
 
   <script type="application/ld+json">
@@ -58,9 +58,9 @@
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Global Warming Tracker",
-    "alternateName": "Live Global Global Warming Tracker",
+    "alternateName": "Live Global Warming Tracker",
     "url": "https://ramialbatal.github.io/global-warming-tracker/",
-    "description": "How much hotter the world is than before industry, from the latest Copernicus temperature data, against the Paris Agreement limits of 1.5°C and 2°C, with a live countdown at today's pace of warming and figures for major countries.",
+    "description": "How much hotter the world is than before industry, from the latest Copernicus temperature data, against the Paris Agreement limits of 1.5°C and 2°C with a short story of what it means, and figures for major countries.",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Any (web browser)",
     "isAccessibleForFree": true,
@@ -142,7 +142,7 @@
       <p class="answer-text" id="answer-text"></p>
     </section>
 
-    <!-- 2. How hot, on a thermometer, and the countdown -->
+    <!-- 2. How hot, on a thermometer -->
     <section class="hero" aria-label="World temperature" data-i18n-attr="aria-label:hero.aria">
       <p class="label" data-i18n="hero.label">How much hotter the world is than before industry</p>
       <div class="big" id="world-temp">0</div>
@@ -151,10 +151,6 @@
         <i id="thermo-fill"></i>
         <span class="mark m15" id="mark-15"><b>1.5°C</b></span>
         <span class="mark m20" id="mark-20"><b>2°C</b></span>
-      </div>
-      <div class="countdown">
-        <p class="count-label" id="count-label"></p>
-        <p class="count" id="count">0</p>
       </div>
       <details class="more-info">
         <summary data-i18n="hero.more">More about these numbers</summary>
@@ -171,7 +167,7 @@
       <details class="more-info">
         <summary data-i18n="st.more">What do these mean?</summary>
         <p data-i18n="st.paris">In the <b>Paris Agreement</b>, countries agreed to keep warming well below 2°C and to try to stop
-          at 1.5°C. These limits are about the long-term average, over about 20 years, not a single hot year. The bars show
+          at 1.5°C. Scientists judge this by the long-term average, usually over 20 years, not by a single hot year. The bars show
           how close today's long-term warming is to each limit.</p>
         <p class="src" data-i18n="st.src">Temperatures: Copernicus Climate Change Service (ERA5). Pre-industrial level: the 1991-2020
           average plus 0.88°C, as Copernicus does (<a data-offset-source href="https://climate.copernicus.eu/" rel="noopener"></a>).</p>
@@ -194,6 +190,8 @@
       <p class="show-all-row"><button type="button" class="show-all" id="show-all" hidden>Show all countries</button></p>
     </section>
 
+    <p class="from-row"><button type="button" class="link-btn" data-open-sources aria-haspopup="dialog" data-i18n="from.open">Where do these numbers come from?</button></p>
+
     <!-- 5. All the detail, for those who want it -->
     <details class="method">
       <summary><h2 data-i18n="m.title">How we calculate this</h2></summary>
@@ -203,9 +201,9 @@
         this way, because single months use slightly different offsets.</p>
       <pre tabindex="0" data-i18n="m.formula">recent   = average of the last 12 months + 0.88 °C
 long-term = straight line through the last 30 years, read today
-countdown = (1.5 °C - long-term) ÷ warming per year</pre>
+year      = when that line reaches 1.5 °C, to the nearest 5 years</pre>
       <p data-i18n="m.p2">The long-term level smooths out natural ups and downs, such as El Niño years, the way the Paris limits are
-        meant. The countdown assumes warming keeps today's pace; it would slow if the world cut emissions fast. Countries
+        meant. The year assumes warming keeps today's pace: it is an estimate, not a forecast. Warming would slow if the world cut emissions fast. Countries
         are compared with their own 1991-2020 normal, for the latest complete year.</p>
       <p><button type="button" class="link-btn" data-open-help aria-haspopup="dialog" data-i18n="m.help">Why does a degree and a half matter? →</button></p>
       <p class="src" data-i18n="m.src">Data: Copernicus Climate Change Service (ERA5), fetched live from
@@ -213,24 +211,84 @@ countdown = (1.5 °C - long-term) ÷ warming per year</pre>
     </details>
   </main>
 
+  <dialog class="story" id="story" aria-labelledby="story-title">
+    <header class="story-head"><h2 id="story-title" data-i18n="story.title">What 1.5°C really means</h2></header>
+    <div class="story-picture" aria-hidden="true">
+      <p class="pic-caption"></p>
+      <div class="pic-html"></div>
+    </div>
+    <div class="story-steps">
+      <div data-step="small">
+        <h3 data-i18n="s1.h">1.5°C sounds tiny. Is it?</h3>
+        <p data-i18n="s1.p">No. In the last ice age, thick ice covered much of North America and northern Europe. Yet the world was only <b>5 to 7°C colder</b> than before industry.</p>
+        <small data-i18n="s1.s">This is the average of the whole planet, all year round. It moves far less than the weather outside your door.</small>
+      </div>
+      <div data-step="hot" data-wait data-check="Check my answer" data-i18n-attr="data-check:s2.check">
+        <p class="quiz-tag" data-i18n="s2.quiz">Quiz: what do you think?</p>
+        <h3 data-i18n="s2.h">Will very hot days stay rare?</h3>
+        <div id="guess-ask">
+          <p data-i18n="s2.p">Think of a day so hot that, before 1900, it came about <b>once in 10 years</b>. In a world 1.5°C warmer, how many times?</p>
+          <p class="story-big"><small data-i18n="s2.yours">Your guess:</small> <output id="guess-out" for="guess"></output></p>
+          <input id="guess" type="range" min="1" max="10" value="2" aria-label="Your guess, in times every 10 years" data-i18n-attr="aria-label:s2.aria">
+        </div>
+        <div id="guess-answer" hidden>
+          <p class="story-big" id="guess-real"></p>
+          <p id="guess-comment"></p>
+          <p data-i18n="s2.a">And each of them is hotter than it used to be, by about <b>2°C</b>.</p>
+          <small data-i18n="s2.s">The average for all land, by the best estimate. Some places get more, others less.</small>
+        </div>
+      </div>
+      <div data-step="land">
+        <h3 data-i18n="s3.h">Land is already 2°C hotter</h3>
+        <p data-i18n="s3.p">The world average includes the sea, which warms slowly. We live on land, and <b>land warms about twice as fast</b>.</p>
+        <small data-i18n="s3.s">The Arctic is the fastest: three to four times faster than the world since 1979.</small>
+      </div>
+      <div data-step="lives">
+        <h3 data-i18n="s4.h">Heat is costing lives</h3>
+        <p data-i18n="s4.p">Heat is linked to about <b>540,000 deaths a year</b>. About two out of three would not have happened without climate change.</p>
+        <small data-i18n="s4.s">An estimate for 2016 to 2023. Older people, babies and people who work outside are most at risk.</small>
+      </div>
+      <div data-step="save">
+        <h3 data-i18n="s5.h">But warnings save lives</h3>
+        <p data-i18n="s5.p">A warning gives people time to get safe. Many more countries now have <b>early warnings</b> for dangerous weather.</p>
+        <small data-i18n="s5.s">In Europe, heat plans went along with about a quarter fewer deaths from extreme heat.</small>
+      </div>
+      <div data-step="us">
+        <h3 data-i18n="s6.h">How do we know it is us?</h3>
+        <p data-i18n="s6.p">Scientists worked out the effect of each possible cause. The Sun and volcanoes explain almost nothing. <b>What people do explains practically all of it</b>, above all burning coal, oil and gas.</p>
+        <small data-i18n="s6.s">Best estimates for 2016 to 2025. The climate changed before us too, but for other reasons.</small>
+      </div>
+      <div data-step="action">
+        <h3 data-i18n="s7.h">Has anything improved?</h3>
+        <p data-i18n="s7.p"><b>Yes, but not enough.</b> New laws and cheaper clean technology have lowered the warming we expect. For the last five years, though, progress has stalled.</p>
+        <small data-i18n="s7.s">Warming expected by 2100 with the policies in place. The real number could be higher or lower.</small>
+      </div>
+      <div data-step="stop">
+        <h3 data-i18n="s8.h">Can it still be stopped?</h3>
+        <p data-i18n="s8.p"><b>Yes.</b> When people stop adding CO₂ to the air, scientists expect the warming to more or less stop too. Every tenth of a degree we avoid counts.</p>
+        <small data-i18n="s8.s">It would not cool down again by itself for centuries. That is why sooner is better.</small>
+        <p class="sure"><button type="button" class="link-btn" data-open-sources aria-haspopup="dialog" data-i18n="from.open">Where do these numbers come from?</button></p>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="help" aria-labelledby="help-title">
     <header class="sheet-head">
       <h2 id="help-title" data-i18n="help.title">Why a degree and a half matters</h2>
       <button type="button" class="close" data-close-help aria-label="Close" data-i18n-attr="aria-label:core.close.button">×</button>
     </header>
     <div class="sheet">
-      <p class="analogy" data-i18n="help.fever">🤒 Think of a <b>fever</b>. Your body is healthy at about 37°C. Just 1.5°C more and you
-        feel ill; 2°C more and you need a doctor. The planet is similar: a small rise in the average means many more
-        heatwaves, droughts, floods and fires.</p>
+      <p class="analogy" data-i18n="help.small">🧊 In the <b>last ice age</b>, ice covered much of North America and northern Europe. Yet the world was
+        only 5 to 7°C colder on average. A small change in the average is a big change in the weather we live with.</p>
       <h3 data-i18n="help.why.h">What changes between 1.5°C and 2°C</h3>
       <div class="compare">
-        <p class="cmp-q" data-i18n="cmp.heat">People facing severe heatwaves at least every five years</p>
-        <div class="cmp-row c15"><span>1.5°C</span><div class="cmp-bar"><i style="width:38%"></i></div><b data-i18n="cmp.heat15">14% of people</b></div>
-        <div class="cmp-row c20"><span>2°C</span><div class="cmp-bar"><i style="width:100%"></i></div><b data-i18n="cmp.heat20">37% of people</b></div>
-        <p class="cmp-q" data-i18n="cmp.coral">Coral reefs lost</p>
+        <p class="cmp-q" data-i18n="cmp.heat">A very hot day that used to come once in 10 years</p>
+        <div class="cmp-row c15"><span>1.5°C</span><div class="cmp-bar"><i style="width:73%"></i></div><b data-i18n="cmp.heat15">about 4 times</b></div>
+        <div class="cmp-row c20"><span>2°C</span><div class="cmp-bar"><i style="width:100%"></i></div><b data-i18n="cmp.heat20">5 to 6 times</b></div>
+        <p class="cmp-q" data-i18n="cmp.coral">Further decline of coral reefs, as projected in 2018</p>
         <div class="cmp-row c15"><span>1.5°C</span><div class="cmp-bar"><i style="width:80%"></i></div><b data-i18n="cmp.coral15">70 to 90%</b></div>
         <div class="cmp-row c20"><span>2°C</span><div class="cmp-bar"><i style="width:100%"></i></div><b data-i18n="cmp.coral20">over 99%</b></div>
-        <p class="cmp-note" data-i18n="cmp.note">Source: IPCC Special Report on Global Warming of 1.5°C (2018).</p>
+        <p class="cmp-note" data-i18n="cmp.note">Sources: IPCC, 2021 (hot days, over land) and 2018 (coral reefs).</p>
       </div>
       <h3 data-i18n="help.cause.h">What causes it</h3>
       <p data-i18n="help.cause.p">Burning coal, oil and gas releases carbon dioxide and other gases that trap heat, like a blanket

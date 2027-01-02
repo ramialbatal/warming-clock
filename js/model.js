@@ -107,12 +107,11 @@ export function countryEntry(series, year) {
 }
 
 /**
- * Split a number of seconds into years (of 365.25 days), days, hours, minutes and seconds, for the countdown.
- * @param {number} sec
+ * A future year as we can honestly say it, "around 2030": to the nearest five years, and never in the past.
+ * @param {number} year  a fractional year, such as 2029.1
+ * @param {number} now   the current fractional year
  */
-export function splitTime(sec) {
-  const s = Math.max(0, Math.floor(sec));
-  const year = 365.25 * 86400;
-  const y = Math.floor(s / year), rest = s - Math.floor(y * year);
-  return { y, d: Math.floor(rest / 86400), h: Math.floor((rest % 86400) / 3600), m: Math.floor((rest % 3600) / 60), s: rest % 60 };
+export function aroundYear(year, now) {
+  const five = Math.round(year / 5) * 5;
+  return five > now ? five : Math.ceil(year);
 }

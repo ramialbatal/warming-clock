@@ -9,26 +9,16 @@
 [dir="rtl"] .thermo .mark b { transform: translateX(50%); }
 .thermo .m20 { background: #ff3b3b; }
 
-/* The countdown to the next Paris limit */
-.countdown { margin: 6px auto 0; padding-top: 12px; border-top: 1px solid var(--line); max-width: 640px; }
-.count-label { margin: 0; color: var(--muted); font-size: .92rem; }
-.count { margin: 6px 0 0; font: 700 clamp(1.3rem, 4.6vw, 2.2rem) var(--mono); color: var(--accent-2); font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
-.count .seg { unicode-bidi: isolate; white-space: nowrap; }
-.count .d { display: inline-block; min-width: .62em; }
-
-/* Fever-style comparison in the explainer */
+/* The comparison in the explainer */
 .cmp-row { grid-template-columns: 52px 1fr 110px; }
 .cmp-row.c15 i { background: #ff8a3d; }
 .cmp-row.c20 i { background: #ff3b3b; }
 
-/* The widget (?embed=1): the answer, the temperature, the thermometer and the countdown, in a 300px frame */
+/* The widget (?embed=1): the answer, the temperature and the thermometer, in a 300px frame */
 html[data-embed] .hero .label, html[data-embed] #world-span { display: none; }
 html[data-embed] .big { margin-top: 0; }
 html[data-embed] .thermo { margin: 6px auto 20px; height: 10px; }
 html[data-embed] .thermo .mark b { font-size: .68rem; margin-top: 2px; }
-html[data-embed] .countdown { margin-top: 0; padding-top: 4px; border-top: 0; }
-html[data-embed] .count-label { font-size: .72rem; line-height: 1.3; }
-html[data-embed] .count { font-size: 1.05rem; margin-top: 2px; }
 html[data-embed] .answer-title { font-size: 1rem; }
 html[data-embed] .hero { padding: 6px 10px 8px; }
 html[data-embed] .answer { padding-top: 8px; padding-bottom: 8px; }
@@ -40,3 +30,58 @@ html[data-embed] .embed-credit { margin-top: 4px; }
    the page scroll sideways (the smoke test caught 1 to 17 px with the fonts on Linux) */
 .card header { flex-wrap: wrap; row-gap: 6px; }
 .legend .badge { white-space: normal; }
+
+/* The story's pictures */
+.pic-caption { margin: 0 0 8px; color: var(--muted); font-size: .92rem; line-height: 1.3; }
+.pic-caption[hidden] { display: none; }
+.pic-html { flex: 1 1 0px; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.pic-html p { margin: 0; }
+.pic-html b { color: var(--text); }
+.h-bars, .sun-rows { flex: 1 1 0px; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.h-bar, .sun-row { flex: 1 1 0px; min-height: 0; max-height: 92px; display: flex; flex-direction: column; gap: 4px; }
+.h-bar p, .sun-row p { display: flex; justify-content: space-between; gap: 10px; font-size: .95rem; line-height: 1.25; }
+.h-bar p span { font-weight: 700; color: var(--c); white-space: nowrap; }
+.h-bar { --c: #ff8a3d; }
+.h-bar.pale { --c: #d9b8a5; }
+.h-bar.sea { --c: #7fb4e6; }
+.h-bar.good { --c: #7fd1a0; }
+.h-bar.good.pale { --c: #8fae9c; }
+.h-bar i { flex: 1 1 0px; min-height: 6px; border-radius: 6px; background: var(--c); }
+.sun-row p span { color: var(--accent-2); }
+.suns { flex: 1 1 0px; min-height: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.sun { position: relative; min-height: 0; }
+.sun svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #4b4039; stroke: #4b4039; stroke-width: 2.2; stroke-linecap: round; }
+.sun .lit { fill: #ffb020; stroke: #ffb020; }
+/* The ice age scale: one tube, with today and the ice age on it */
+.scale { position: relative; flex: 1 1 0px; min-height: 0; max-height: 420px; width: 100%; max-width: 380px; margin-inline: auto; }
+.tube { position: absolute; inset-block: 0; inset-inline-start: 12%; width: 22px; border-radius: 11px; background: var(--line); overflow: hidden; }
+.tube i { position: absolute; inset-inline: 0; }
+.tube .warm { background: #ff8a3d; }
+.tube .ice { background: #8fd0ff; }
+.scale p { position: absolute; inset-inline-start: calc(12% + 38px); transform: translateY(-50%); color: var(--muted); font-size: .95rem; line-height: 1.2; white-space: nowrap; }
+.scale p b { margin-inline-end: 6px; font-size: 1.1rem; }
+.scale .now b { color: #ff8a3d; }
+.scale .cold b { color: #8fd0ff; }
+.three { flex: 1 1 0px; min-height: 0; max-height: 260px; display: flex; justify-content: center; gap: 24px; }
+.three svg { height: 100%; max-width: 28%; fill: var(--accent-2); }
+.three .other { fill: #5a5350; }
+.sketch { position: relative; flex: 1 1 0px; min-height: 0; max-height: 380px; direction: ltr; }
+.sketch svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sketch polyline, .sketch path { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sketch .past { stroke: var(--accent-2); }
+.sketch path.on { stroke: #ff5a36; stroke-dasharray: 2 7; }
+.sketch path.stop { stroke: #7fd1a0; stroke-dasharray: 2 7; }
+.sketch span { position: absolute; right: 0; font-size: .88rem; font-weight: 700; line-height: 1.2; }
+.sketch span.on { color: #ff8a6d; margin-bottom: 8px; right: 14%; }
+.sketch span.stop { color: #7fd1a0; margin-top: 12px; }
+#guess-answer small { display: block; }
+@media (orientation: landscape) and (min-height: 501px) { .story-picture { justify-content: center; } .pic-html { flex: 0 1 300px; } }
+.story-steps .quiz-tag { align-self: flex-start; margin: 0 0 6px; padding: 3px 12px; border-radius: 99px; background: var(--accent-2); color: var(--on-accent); font-size: .88rem; font-weight: 700; }
+.story-steps .sure { margin: 8px 0; }
+.sure .link-btn { font-size: .95rem; padding-block: 4px; }
+.from-row { margin: 28px 0 0; text-align: center; }
+@media (max-height: 400px) { .story-steps .sure { margin: 0; } .sure .link-btn { padding-block: 0; } }
+/* The cover on small screens: everything on one screen, without scrolling */
+@media (orientation: portrait) and (max-width: 640px) and (max-height: 620px) { .cover .thermo { margin: 8px auto 20px; height: 12px; } }
+@media (orientation: portrait) and (max-width: 400px) and (max-height: 620px) { .cover .hero .label { font-size: .85rem; } .cover .answer-text { font-size: .9rem; line-height: 1.35; } }
+@media (orientation: landscape) and (max-height: 500px) { .cover .thermo { margin: 4px auto 18px; height: 10px; } .cover .hero .label, .cover .hero .unit { margin: 0; font-size: .82rem; } .cover .answer-chart { display: none; } }
