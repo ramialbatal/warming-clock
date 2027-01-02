@@ -1,16 +1,18 @@
 # Global Warming Tracker
 
 > A live, browser-based tracker of how much hotter the world is than before industry, from the latest official
-> temperatures, next to the Paris Agreement limits of 1.5°C and 2°C, with a countdown and figures for 26 countries.
+> temperatures, next to the Paris Agreement limits of 1.5°C and 2°C, with a short sourced story and figures for 26 countries.
 > URL: https://ramialbatal.github.io/global-warming-tracker/
 
 ## What it shows
 - World warming above pre-industrial times (1850-1900): the average of the last 12 months, on a thermometer marked at 1.5°C and 2°C.
 - A plain-language answer: how close is the world to the 1.5°C limit?
-- A live countdown to when long-term warming (the 30-year trend) passes the next Paris limit, at today's pace.
+- Around which year long-term warming (the 30-year trend) reaches each Paris limit at today's pace: about 2030 for 1.5°C. An estimate, not a forecast.
+- A story in eight steps: the last ice age was only 5 to 7°C colder; a very hot day that came once in 10 years before 1900 comes about 4 times at 1.5°C and 5 to 6 times at 2°C (IPCC); land is already about 2°C hotter and warms about twice as fast as the sea; about 540,000 deaths a year are linked to heat, 68% of them due to climate change (Lancet Countdown 2026); 136 countries have early warnings, up from 56 in 2015 (WMO); people caused practically all the warming; the warming expected by 2100 fell from about 3.6°C in 2015 to 2.7°C (Climate Action Tracker); warming more or less stops when CO₂ emissions reach net zero, but does not reverse by itself for centuries.
+- The source of every claim: https://ramialbatal.github.io/global-warming-tracker/#sources
 - Where we stand: how far along the way to 1.5°C and to 2°C long-term warming is, and how many of the 10 hottest years were among the last 10.
 - The heat where you live: United States, China, India, Brazil, Nigeria, Russia, Japan, Germany, United Kingdom, France, Italy, Spain, Saudi Arabia, Egypt, Morocco, Türkiye, Iran, Pakistan, Bangladesh, Indonesia, Mexico, Canada, Australia, South Africa, Argentina, Kenya. For each: the latest complete year against its own 1991-2020 normal, its hottest year and history since 1960.
-- Why half a degree matters: the difference between 1.5°C and 2°C for heatwaves and coral reefs (IPCC SR1.5).
+- Why half a degree matters: the difference between 1.5°C and 2°C for very hot days and coral reefs (IPCC).
 - "What can I do?": three sourced actions.
 - Languages: English, French (?lang=fr), Spanish (?lang=es) and Arabic (?lang=ar).
 - An embeddable widget for other websites: https://ramialbatal.github.io/global-warming-tracker/?embed=1 (add &lang=fr, es or ar).
@@ -20,7 +22,7 @@
 - Pre-industrial offset: 0.88°C, as used by Copernicus. https://climate.copernicus.eu/climate-bulletin-about-data-and-analysis
 
 ## Method
-Recent warming: the last 12 months' average plus 0.88°C. Long-term warming: a least-squares line through the last 30 complete years, read today. The countdown assumes warming keeps its current pace; it is an estimate, not a forecast.
+Recent warming: the last 12 months' average plus 0.88°C. Long-term warming: a least-squares line through the last 30 complete years, read today. The year a limit is reached assumes warming keeps today's pace, to the nearest five years.
 
 ## Source code
 https://github.com/ramialbatal/global-warming-tracker

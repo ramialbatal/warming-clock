@@ -5,8 +5,9 @@
 **Live site: https://ramialbatal.github.io/global-warming-tracker/**
 
 How much hotter the world is than before industry, from the latest official temperatures, next to the Paris limits of
-1.5°C and 2°C, with a live countdown to when long-term warming passes the next one at today's pace. It answers one
-question first, in plain words: how close are we to the 1.5°C limit?
+1.5°C and 2°C. It answers one question first, in plain words: how close are we to the 1.5°C limit? Then a story in eight
+slides, with a quiz, shows what 1.5°C means, how we know it is us, and whether warming can stop. Every claim has a source:
+[where the numbers come from](https://ramialbatal.github.io/global-warming-tracker/#sources) (`js/sources.js`).
 
 **Languages:** English, French, Spanish and Arabic. The globe at the top switches language; `?lang=fr`, `?lang=es` or
 `?lang=ar` opens one directly. Translations live in `js/i18n/`; corrections from native speakers are very welcome.
@@ -38,7 +39,9 @@ All fetched live in the browser from [Our World in Data](https://ourworldindata.
 - **Recent warming** = the average of the last 12 months, plus 0.88°C (the same offset Copernicus uses).
 - **Long-term warming** = a straight line (least squares) through the last 30 complete years, read today. The Paris
   limits refer to long-term averages, so this smooths out El Niño years.
-- **Countdown** = when that line reaches the next Paris limit, assuming warming keeps its current pace.
+- **Around which year** = when that line reaches a Paris limit if warming keeps today's pace, to the nearest five years. There
+  is no countdown: nobody can know the day.
+- **The story's figures** are typed into `story` in `js/config.js`, each with its source.
 - **Countries** = the latest complete year against each country's own 1991-2020 normal.
 
 ## Run it and check it
@@ -51,9 +54,9 @@ npx playwright install chromium   # once, for the smoke test
 npm run smoke        # real browser, real data, desktop and phone, every language and the widget
 ```
 
-Settings live in `js/config.js`, calculations in `js/model.js` (unit tested), page code in `js/app.js`, the picture behind the header in `js/scene.js`. Shared helpers
+Settings live in `js/config.js`, calculations in `js/model.js` (unit tested), page code in `js/app.js`, the picture behind the header in `js/scene.js`, the story's pictures in `js/story.js`, the chart on the cover in `js/chart.js`. Shared helpers
 and styles come from [data-story-kit](https://github.com/ramialbatal/data-story-kit), pinned to an exact commit in `index.html` and `package.json`.
-How the clocks are built, lessons learned and rules for new code: [developer notes](https://github.com/ramialbatal/data-story-kit/tree/main/docs).
+How the trackers are built, lessons learned and rules for new code: [developer notes](https://github.com/ramialbatal/data-story-kit/tree/main/docs).
 
 ## Contributing
 
