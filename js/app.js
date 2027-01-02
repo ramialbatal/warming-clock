@@ -13,6 +13,7 @@ import sources from "./sources.js";
 import { monthlySeries, last12, annualMeans, warmingTrend, crossingYear, hottestYears, countryEntry } from "./model.js";
 import { headline, limitStatus, hottestStatus, countryBadge, deg, limitText, guessComment } from "./messages.js";
 import { warmingScene } from "./scene.js";
+import { degreeChart } from "./chart.js";
 import { storyPicture } from "./story.js";
 
 const { YEAR, fmt, setText, escapeHtml, t } = C;
@@ -57,8 +58,11 @@ function render(data) {
   const cross15 = crossingYear(trend, safe), cross20 = crossingYear(trend, upper);
 
   // The answer and the thermometer
+  // Every full year, then the last 12 months, so the line ends at the number on the page
   const years = Object.keys(annual).map(Number).sort((a, b) => a - b);
-  C.showAnswer(headline(level, recent.value, cross15, safe, now), C.promiseChart({ from: years[0], to: years[years.length - 1], real: years.map((y) => [y, annual[y]]) }));
+  const points = years.map((y) => /** @type {[number, number]} */ ([y, annual[y]]));
+  if (recent.to.m < 12) points.push([recent.to.y - 1 + recent.to.m / 12, recent.value]);
+  C.showAnswer(headline(level, recent.value, cross15, safe, now), degreeChart(points, safe, (c) => limitText(c, c % 1 ? 1 : 0), monthName(recent.to)));
   C.fill("latest", monthName(recent.to));
   setText($("world-temp"), C.digits(deg(recent.value)), true);
   $("world-span").textContent = t("a.recent", { from: monthName(recent.from), to: monthName(recent.to) });

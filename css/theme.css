@@ -81,7 +81,16 @@ html[data-embed] .embed-credit { margin-top: 4px; }
 .sure .link-btn { font-size: .95rem; padding-block: 4px; }
 .from-row { margin: 28px 0 0; text-align: center; }
 @media (max-height: 400px) { .story-steps .sure { margin: 0; } .sure .link-btn { padding-block: 0; } }
+/* A line for every half degree behind the answer's picture; the 1.5°C one stands out */
+.degrees .ac-plot { height: 104px; margin-inline-start: 46px; }
+.degrees .ac-key { margin-inline-start: 46px; margin-top: 8px; }
+.deg-line { position: absolute; inset-inline: 0; border-top: 1px solid rgba(255,255,255,.13); }
+.deg-line em { position: absolute; right: calc(100% + 8px); top: 0; transform: translateY(-50%); color: var(--muted); font-size: .78rem; font-style: normal; line-height: 1; white-space: nowrap; }
+.deg-line.limit { border-top: 2px dashed #ffd166; }
+.deg-line.limit em { color: #ffd166; font-weight: 700; }
+
 /* The cover on small screens: everything on one screen, without scrolling */
-@media (orientation: portrait) and (max-width: 640px) and (max-height: 620px) { .cover .thermo { margin: 8px auto 20px; height: 12px; } }
+@media (orientation: portrait) and (max-width: 640px) and (max-height: 700px) { .degrees .ac-plot { height: 64px; } }
+@media (orientation: portrait) and (max-width: 640px) and (max-height: 620px) { .degrees .ac-plot { height: 44px; } .deg-line:not(.limit) em { display: none; } .cover .thermo { margin: 8px auto 20px; height: 12px; } }
 @media (orientation: portrait) and (max-width: 400px) and (max-height: 620px) { .cover .hero .label { font-size: .85rem; } .cover .answer-text { font-size: .9rem; line-height: 1.35; } }
 @media (orientation: landscape) and (max-height: 500px) { .cover .thermo { margin: 4px auto 18px; height: 10px; } .cover .hero .label, .cover .hero .unit { margin: 0; font-size: .82rem; } .cover .answer-chart { display: none; } }

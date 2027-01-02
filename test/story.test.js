@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import CFG from "../js/config.js";
+import { degreeChart } from "../js/chart.js";
 import { sunsFor, onScale } from "../js/story.js";
 
 test("sunsFor: ten suns, lit to the nearest half", () => {
@@ -24,4 +25,11 @@ test("the story's figures support its words", () => {
   assert.ok(Math.abs(S.land.land / S.land.sea - 2) < 0.15); // "about twice as fast"
   assert.ok(S.cause.people / S.cause.seen > 0.95);          // "practically all of it"
   assert.ok(S.policies.now < S.policies.then && S.policies.now > 2);   // "Yes, but not enough"
+});
+
+test("degreeChart: a line for every half degree, and the limit stands out", () => {
+  const html = degreeChart([[1940, 0.2], [2024, 1.6], [2025.9, 1.55]], 1.5, (c) => `${c}°C`, "November 2026");
+  assert.deepEqual([...html.matchAll(/<em>([^<]+)/g)].map((m) => m[1]), ["0°C", "0.5°C", "1°C", "1.5°C"]);
+  assert.match(html, /deg-line limit"[^>]*><em>1\.5°C/);
+  assert.match(html, /November 2026/);
 });
