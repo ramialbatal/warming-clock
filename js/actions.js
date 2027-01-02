@@ -6,7 +6,7 @@
  */
 /** @type {import("data-story-kit").Action[]} */
 export default [
-  { icon: "🌡️", key: "tenth", source: "IPCC, Global Warming of 1.5°C (2018)", url: "https://www.ipcc.ch/sr15/chapter/spm/" },
-  { icon: "🧓", key: "heat", source: "WHO, Climate change and heat and health", url: "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health" },
-  { icon: "🗳️", key: "leaders", source: "UNEP, Emissions Gap Report 2024", url: "https://www.unep.org/resources/emissions-gap-report-2024" },
+  { icon: "🌡️", key: "tenth", source: "IPCC, 2021, figure SPM.6", url: "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf" },
+  { icon: "🧓", key: "heat", source: "Lancet Countdown, 2026", url: "https://www.eurekalert.org/news-releases/1148895" },
+  { icon: "🗳️", key: "leaders", source: "UN Emissions Gap Report 2026 (Carbon Brief)", url: "https://www.carbonbrief.org/unep-opportunity-has-been-lost-to-meet-1-5c-warming-limit-without-overshoot" },
 ];

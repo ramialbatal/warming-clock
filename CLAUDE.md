@@ -19,6 +19,11 @@
 - Languages: English, French, Spanish, Arabic (right to left). Visible text in `index.html` carries `data-i18n` keys;
   words used by the code live in `js/i18n/en.js` and are read with `C.t()`. Any new or changed text needs all four
   languages (`test/i18n.test.js` fails otherwise). See data-story-kit's `docs/how-it-works.md`, "Languages".
+- Every claim has a source: `js/sources.js` ("Where do these numbers come from?", also opened by a link ending in
+  `#sources`), with its words in the `from.*` keys. A new claim needs an entry there, from the original source. Figures typed
+  in by hand, and the month each one changes: "Yearly updates" in `CONTRIBUTING.md`.
+- Never a countdown to a date: say "around 2030". One year above 1.5°C does not mean the Paris limit is broken. Warming stops
+  at net zero CO₂ but does not reverse by itself. Do not mix Copernicus and WMO figures in one comparison.
 - Writing style: no em dashes or en dashes anywhere (text, comments, images). Professional but approachable.
 - Before finishing: `npm run check` and `npm run smoke` (use `KIT_DIR=../data-story-kit` to test against a local
   data-story-kit checkout).

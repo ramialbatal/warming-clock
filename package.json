@@ -2,7 +2,7 @@
   "name": "global-warming-tracker",
   "version": "1.0.0",
   "private": true,
-  "description": "Live tracker of how much hotter the world is than before industry, against the Paris limits, with a countdown and every country.",
+  "description": "Live tracker of how much hotter the world is than before industry, what it means and how we know, with sources and every country.",
   "type": "module",
   "license": "MIT",
   "author": "Rami Albatal",
@@ -26,9 +26,7 @@
     "typescript": "5.6.3"
   },
   "smoke": {
-    "ticking": [
-      "#count"
-    ],
+    "ticking": [],
     "verdicts": [
       "#answer-title"
     ]

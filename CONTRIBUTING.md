@@ -33,7 +33,10 @@ The same checks run automatically on every pull request, and once a week to catc
 | `js/model.js` | Calculations as pure functions (no page, no network). Covered by `test/model.test.js`. |
 | `js/i18n/` | The words in every language: `en.js` holds the words used by the code; `fr.js`, `es.js` and `ar.js` translate those plus every `data-i18n` key in `index.html`. Covered by `test/i18n.test.js`. |
 | `js/messages.js` | Every plain-language message (the answer at the top, traffic lights, badges): tone plus short words. Covered by `test/messages.test.js`. |
-| `js/app.js` | Loading data, building the page, the live ticker. |
+| `js/app.js` | Loading data, building the page, running the story. |
+| `js/chart.js` | The chart on the cover, with a line for every half degree. |
+| `js/story.js` | The story's pictures, one per step. Covered by `test/story.test.js`. |
+| `js/sources.js` | The source of every claim; the words are the `from.*` keys in `js/i18n/`. |
 | `js/actions.js` | "What can I do?": three sourced actions; their words are the `act.*` keys in `js/i18n/`. |
 | `js/scene.js` | The animated picture behind the header (run by data-story-kit's `startScene`). |
 | `css/theme.css` | Colours and styles specific to this page. |
@@ -53,7 +56,19 @@ Shared helpers and styles come from [data-story-kit](https://github.com/ramialba
 
 More detail: [developer notes](https://github.com/ramialbatal/data-story-kit/tree/main/docs) and the [checklist for new features](https://github.com/ramialbatal/data-story-kit/tree/main/docs/adding-a-tracker.md).
 
-## Hand-entered figure
+## Yearly updates
+
+Some figures are typed in by hand: `story` in `js/config.js` and the `s1.*` to `s8.*`, `from.*` and `act.*` texts, in every
+language. Quote the source sentence in the pull request.
+
+- **January, Copernicus and Berkeley Earth:** `story.land`, `from.now.x` and `from.land.x`.
+- **June, Indicators of Global Climate Change:** `story.cause`, `s6.s`, `from.us.x` and `from.limit.x`.
+- **October, Lancet Countdown:** `s4.p`, `s4.s`, `from.lives.x` and `act.heat.x`.
+- **October and November, UN Emissions Gap Report and Climate Action Tracker:** `story.policies`, `s7.p` (is progress still
+  stalled?), `from.action.x` and `act.leaders.x`.
+- **November, World Meteorological Organization:** `story.warnings` and `from.save.x`.
+
+## Hand-entered offset
 
 The 0.88°C offset from the 1991-2020 average to pre-industrial times (`offset` in `js/config.js`) comes from
 Copernicus. If Copernicus changes it, update `offset`, `offsetSource` and `offsetUrl` together, quoting the source.
