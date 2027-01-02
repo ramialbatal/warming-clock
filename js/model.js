@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Warming Clock calculations. Pure functions (no page, no network), unit tested in test/model.test.js.
+ * Global Warming Tracker calculations. Pure functions (no page, no network), unit tested in test/model.test.js.
  * Temperatures arrive as differences from the 1991-2020 average; adding Copernicus's offset (0.88°C) gives warming
  * above pre-industrial times (1850-1900), which is what the Paris limits are measured against. Only yearly and
  * 12-month averages get the offset (single months use slightly different ones).

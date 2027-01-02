@@ -1,9 +1,9 @@
 // @ts-check
-/** Warming Clock in Arabic (written right to left). Keys: see en.js and the data-i18n attributes in index.html. */
+/** Global Warming Tracker in Arabic (written right to left). Keys: see en.js and the data-i18n attributes in index.html. */
 export default {
-  "meta.title": "ساعة الاحترار: كم ارتفعت حرارة العالم، مباشرةً، وحدود اتفاق باريس",
+  "meta.title": "متتبّع الاحترار العالمي: ما مدى قربنا من حدود باريس؟",
   "meta.description": "كم أصبح العالم أكثر حرارة مما كان عليه قبل الثورة الصناعية؟ أحدث درجة حرارة عالمية من كوبرنيكوس، مقارنةً بحدَّي 1.5 و2 درجة مئوية في اتفاق باريس، مع عدّ تنازلي مباشر وأرقام لكل دولة.",
-  "h.title": "ساعة الاحترار",
+  "h.title": "متتبّع الاحترار العالمي",
   "h.sub": "كم ارتفعت حرارة العالم، وكم نحن قريبون من حدود اتفاق باريس",
   "h.help": "لماذا تهم درجة ونصف إلى هذا الحد؟",
   "st.loading": "جارٍ تحميل أحدث البيانات الرسمية…",
@@ -39,11 +39,11 @@ export default {
   "cmp.coral20": "أكثر من 99%",
   "cmp.note": "المصدر: التقرير الخاص للهيئة الحكومية الدولية المعنية بتغيّر المناخ عن احترار 1.5 درجة مئوية (2018).",
   "help.cause.h": "ما الذي يسببه",
-  "help.cause.p": "يؤدي حرق الفحم والنفط والغاز إلى إطلاق ثاني أكسيد الكربون وغازات أخرى تحبس الحرارة، كبطانية تلفّ الأرض. ولا يتوقف الاحترار إلا حين تصل انبعاثات العالم من ثاني أكسيد الكربون إلى الصفر الصافي. وتعرضها <a href=\"https://ramialbatal.github.io/emissions-clock/\">ساعة الانبعاثات</a> مباشرةً.",
+  "help.cause.p": "يؤدي حرق الفحم والنفط والغاز إلى إطلاق ثاني أكسيد الكربون وغازات أخرى تحبس الحرارة، كبطانية تلفّ الأرض. ولا يتوقف الاحترار إلا حين تصل انبعاثات العالم من ثاني أكسيد الكربون إلى الصفر الصافي. ويعرضها <a href=\"https://ramialbatal.github.io/co2-emissions-tracker/\">متتبّع انبعاثات ثاني أكسيد الكربون</a> مباشرةً.",
   "help.done": "فهمت",
-  "f.about": "<strong>ساعة الاحترار</strong> تُظهر كم أصبح العالم ودوله أكثر حرارة مما كانا عليه قبل الثورة الصناعية، استنادًا إلى أحدث بيانات الحرارة الرسمية، مقارنةً بالحدود التي اتُّفق عليها في باريس.",
-  "f.related": "اطّلع أيضًا على <a href=\"https://ramialbatal.github.io/emissions-clock/\">ساعة الانبعاثات</a> و<a href=\"https://ramialbatal.github.io/renewables-clock/\">ساعة الطاقة المتجددة</a> و<a href=\"https://ramialbatal.github.io/jobs-clock/\">ساعة الوظائف</a> و<a href=\"https://ramialbatal.github.io/peace-clock/\">ساعة السلام</a> · جزء من مشروع <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
-  "f.links": "تقديرات فقط · تُجلب البيانات من جديد في كل زيارة · <a href=\"https://github.com/ramialbatal/warming-clock\" rel=\"noopener\">الشيفرة المصدرية</a>",
+  "f.about": "<strong>متتبّع الاحترار العالمي</strong> يُظهر كم أصبح العالم ودوله أكثر حرارة مما كانا عليه قبل الثورة الصناعية، استنادًا إلى أحدث بيانات الحرارة الرسمية، مقارنةً بالحدود التي اتُّفق عليها في باريس.",
+  "f.related": "اطّلع أيضًا على: <a href=\"https://ramialbatal.github.io/co2-emissions-tracker/\">متتبّع انبعاثات ثاني أكسيد الكربون</a>، <a href=\"https://ramialbatal.github.io/renewable-energy-tracker/\">متتبّع الطاقة المتجددة</a>، <a href=\"https://ramialbatal.github.io/unemployment-tracker/\">متتبّع البطالة</a>، <a href=\"https://ramialbatal.github.io/peace-tracker/\">متتبّع السلام</a> · جزء من مشروع <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
+  "f.links": "تقديرات فقط · تُجلب البيانات من جديد في كل زيارة · <a href=\"https://github.com/ramialbatal/global-warming-tracker\" rel=\"noopener\">الشيفرة المصدرية</a>",
   "u.deg": "°C",
   "msg.head.passed.t": "تجاوزنا حد {limit}",
   "msg.head.passed.x": "بلغ الاحترار طويل الأمد {level} فوق مستوى ما قبل الثورة الصناعية، متجاوزًا هدف باريس.",

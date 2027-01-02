@@ -1,9 +1,9 @@
 // @ts-check
-/** Warming Clock in Spanish. Keys: see en.js and the data-i18n attributes in index.html. */
+/** Global Warming Tracker in Spanish. Keys: see en.js and the data-i18n attributes in index.html. */
 export default {
-  "meta.title": "Reloj del calentamiento: cuánto se ha calentado el mundo, en directo, y los límites de París",
+  "meta.title": "Monitor del calentamiento: ¿cuánto falta para los límites de París?",
   "meta.description": "¿Cuánto más caliente está el mundo que antes de la industria? La última temperatura mundial de Copernicus, frente a los límites de 1,5 °C y 2 °C del Acuerdo de París, con una cuenta atrás en directo y cada país.",
-  "h.title": "Reloj del calentamiento",
+  "h.title": "Monitor del calentamiento",
   "h.sub": "Cuánto se ha calentado el mundo y qué tan cerca estamos de los límites de París",
   "h.help": "¿Por qué importa tanto un grado y medio?",
   "st.loading": "Cargando los últimos datos oficiales…",
@@ -40,11 +40,11 @@ export default {
   "cmp.coral20": "más del 99%",
   "cmp.note": "Fuente: IPCC, Informe especial sobre el calentamiento global de 1,5 °C (2018).",
   "help.cause.h": "Qué lo causa",
-  "help.cause.p": "Quemar carbón, petróleo y gas libera dióxido de carbono y otros gases que atrapan el calor, como una manta alrededor de la Tierra. El calentamiento solo se detiene cuando las emisiones mundiales de CO₂ llegan a cero neto. El <a href=\"https://ramialbatal.github.io/emissions-clock/\">Reloj de emisiones</a> las muestra en directo.",
+  "help.cause.p": "Quemar carbón, petróleo y gas libera dióxido de carbono y otros gases que atrapan el calor, como una manta alrededor de la Tierra. El calentamiento solo se detiene cuando las emisiones mundiales de CO₂ llegan a cero neto. El <a href=\"https://ramialbatal.github.io/co2-emissions-tracker/\">Monitor de emisiones de CO₂</a> las muestra en directo.",
   "help.done": "Entendido",
-  "f.about": "El <strong>Reloj del calentamiento</strong> muestra cuánto más calientes están el mundo y sus países que antes de la industria, con los últimos datos oficiales de temperatura, frente a los límites acordados en París.",
-  "f.related": "Mira también el <a href=\"https://ramialbatal.github.io/emissions-clock/\">Reloj de emisiones</a>, el <a href=\"https://ramialbatal.github.io/renewables-clock/\">Reloj de renovables</a>, el <a href=\"https://ramialbatal.github.io/jobs-clock/\">Reloj del empleo</a> y el <a href=\"https://ramialbatal.github.io/peace-clock/\">Reloj de la paz</a> · forma parte de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
-  "f.links": "Son estimaciones · los datos se actualizan en cada visita · <a href=\"https://github.com/ramialbatal/warming-clock\" rel=\"noopener\">Código fuente</a>",
+  "f.about": "El <strong>Monitor del calentamiento</strong> muestra cuánto más calientes están el mundo y sus países que antes de la industria, con los últimos datos oficiales de temperatura, frente a los límites acordados en París.",
+  "f.related": "Mira también: <a href=\"https://ramialbatal.github.io/co2-emissions-tracker/\">Monitor de emisiones de CO₂</a>, <a href=\"https://ramialbatal.github.io/renewable-energy-tracker/\">Monitor de energía renovable</a>, <a href=\"https://ramialbatal.github.io/unemployment-tracker/\">Monitor del desempleo</a>, <a href=\"https://ramialbatal.github.io/peace-tracker/\">Monitor de la paz</a> · Forma parte de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
+  "f.links": "Son estimaciones · los datos se actualizan en cada visita · <a href=\"https://github.com/ramialbatal/global-warming-tracker\" rel=\"noopener\">Código fuente</a>",
   "u.deg": " °C",
   "msg.head.passed.t": "Hemos superado el límite de {limit}",
   "msg.head.passed.x": "El calentamiento de largo plazo ya es de {level} por encima de la época preindustrial, más allá del objetivo de París.",

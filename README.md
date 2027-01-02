@@ -1,8 +1,8 @@
-# Warming Clock
+# Global Warming Tracker
 
 ![Preview](img/og-image.png)
 
-**Live site: https://ramialbatal.github.io/warming-clock/**
+**Live site: https://ramialbatal.github.io/global-warming-tracker/**
 
 How much hotter the world is than before industry, from the latest official temperatures, next to the Paris limits of
 1.5°C and 2°C, with a live countdown to when long-term warming passes the next one at today's pace. It answers one

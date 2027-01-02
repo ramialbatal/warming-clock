@@ -1,4 +1,4 @@
-// Unit tests for the Warming Clock calculations. Run with: npm test
+// Unit tests for the Global Warming Tracker calculations. Run with: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { monthlySeries, last12, annualMeans, warmingTrend, crossingYear, hottestYears, countryEntry, splitTime } from "../js/model.js";

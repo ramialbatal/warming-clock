@@ -1,9 +1,9 @@
 // @ts-check
-/** Warming Clock in French. Keys: see en.js and the data-i18n attributes in index.html. */
+/** Global Warming Tracker in French. Keys: see en.js and the data-i18n attributes in index.html. */
 export default {
-  "meta.title": "Horloge du réchauffement : de combien le monde s’est réchauffé, en direct, et les limites de Paris",
+  "meta.title": "Suivi du réchauffement : sommes-nous proches des limites de Paris ?",
   "meta.description": "De combien le monde s’est-il réchauffé depuis l’ère préindustrielle ? La dernière température mondiale de Copernicus, face aux limites de 1,5 °C et 2 °C de l’Accord de Paris, avec un compte à rebours en direct et chaque pays.",
-  "h.title": "Horloge du réchauffement",
+  "h.title": "Suivi du réchauffement",
   "h.sub": "De combien le monde s’est réchauffé, et à quelle distance des limites de Paris",
   "h.help": "Pourquoi un degré et demi compte-t-il autant ?",
   "st.loading": "Chargement des dernières données officielles…",
@@ -40,11 +40,11 @@ export default {
   "cmp.coral20": "plus de 99 %",
   "cmp.note": "Source : GIEC, rapport spécial sur un réchauffement de 1,5 °C (2018).",
   "help.cause.h": "Ce qui le provoque",
-  "help.cause.p": "Brûler du charbon, du pétrole et du gaz rejette du dioxyde de carbone et d’autres gaz qui retiennent la chaleur, comme une couverture autour de la Terre. Le réchauffement ne s’arrête que lorsque les émissions mondiales de CO₂ atteignent zéro net. L’<a href=\"https://ramialbatal.github.io/emissions-clock/\">Horloge des émissions</a> les montre en direct.",
+  "help.cause.p": "Brûler du charbon, du pétrole et du gaz rejette du dioxyde de carbone et d’autres gaz qui retiennent la chaleur, comme une couverture autour de la Terre. Le réchauffement ne s’arrête que lorsque les émissions mondiales de CO₂ atteignent zéro net. Le <a href=\"https://ramialbatal.github.io/co2-emissions-tracker/\">Suivi des émissions de CO₂</a> les montre en direct.",
   "help.done": "Compris",
-  "f.about": "<strong>L’Horloge du réchauffement</strong> montre de combien le monde et ses pays sont plus chauds qu’avant l’ère industrielle, d’après les dernières données officielles de température, face aux limites fixées à Paris.",
-  "f.related": "Voir aussi l’<a href=\"https://ramialbatal.github.io/emissions-clock/\">Horloge des émissions</a>, l’<a href=\"https://ramialbatal.github.io/renewables-clock/\">Horloge des renouvelables</a>, l’<a href=\"https://ramialbatal.github.io/jobs-clock/\">Horloge de l’emploi</a> et l’<a href=\"https://ramialbatal.github.io/peace-clock/\">Horloge de la paix</a> · une partie de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
-  "f.links": "Estimations uniquement · données actualisées à chaque visite · <a href=\"https://github.com/ramialbatal/warming-clock\" rel=\"noopener\">Code source</a>",
+  "f.about": "Le <strong>Suivi du réchauffement</strong> montre de combien le monde et ses pays sont plus chauds qu’avant l’ère industrielle, d’après les dernières données officielles de température, face aux limites fixées à Paris.",
+  "f.related": "Voir aussi : <a href=\"https://ramialbatal.github.io/co2-emissions-tracker/\">Suivi des émissions de CO₂</a>, <a href=\"https://ramialbatal.github.io/renewable-energy-tracker/\">Suivi de l’énergie renouvelable</a>, <a href=\"https://ramialbatal.github.io/unemployment-tracker/\">Suivi du chômage</a>, <a href=\"https://ramialbatal.github.io/peace-tracker/\">Suivi de la paix</a> · Fait partie de <a href=\"https://ramialbatal.github.io/\">AI for things that matter</a>",
+  "f.links": "Estimations uniquement · données actualisées à chaque visite · <a href=\"https://github.com/ramialbatal/global-warming-tracker\" rel=\"noopener\">Code source</a>",
   "u.deg": " °C",
   "msg.head.passed.t": "Nous avons dépassé la limite de {limit}",
   "msg.head.passed.x": "Le réchauffement de long terme atteint désormais {level} au-dessus de l’ère préindustrielle, au-delà de l’objectif de Paris.",

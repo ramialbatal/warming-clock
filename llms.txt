@@ -1,8 +1,8 @@
-# Warming Clock
+# Global Warming Tracker
 
-> A live, browser-based clock of how much hotter the world is than before industry, from the latest official
+> A live, browser-based tracker of how much hotter the world is than before industry, from the latest official
 > temperatures, next to the Paris Agreement limits of 1.5°C and 2°C, with a countdown and figures for 26 countries.
-> URL: https://ramialbatal.github.io/warming-clock/
+> URL: https://ramialbatal.github.io/global-warming-tracker/
 
 ## What it shows
 - World warming above pre-industrial times (1850-1900): the average of the last 12 months, on a thermometer marked at 1.5°C and 2°C.
@@ -13,7 +13,7 @@
 - Why half a degree matters: the difference between 1.5°C and 2°C for heatwaves and coral reefs (IPCC SR1.5).
 - "What can I do?": three sourced actions.
 - Languages: English, French (?lang=fr), Spanish (?lang=es) and Arabic (?lang=ar).
-- An embeddable widget for other websites: https://ramialbatal.github.io/warming-clock/?embed=1 (add &lang=fr, es or ar).
+- An embeddable widget for other websites: https://ramialbatal.github.io/global-warming-tracker/?embed=1 (add &lang=fr, es or ar).
 
 ## Data sources (fetched live from Our World in Data)
 - Temperatures: Copernicus Climate Change Service, ERA5 reanalysis, monthly (world) and yearly (countries), as differences from 1991-2020. https://climate.copernicus.eu/
@@ -23,4 +23,4 @@
 Recent warming: the last 12 months' average plus 0.88°C. Long-term warming: a least-squares line through the last 30 complete years, read today. The countdown assumes warming keeps its current pace; it is an estimate, not a forecast.
 
 ## Source code
-https://github.com/ramialbatal/warming-clock
+https://github.com/ramialbatal/global-warming-tracker

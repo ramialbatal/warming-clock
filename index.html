@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-i18n="meta.title">Warming Clock: How Much Hotter the World Is, Live, and the Paris Limits</title>
+  <title data-i18n="meta.title">Global Warming Tracker: How Close Are We to the Paris Limits?</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="How much hotter is the world than before industry? The latest global temperature from Copernicus, against the Paris limits of 1.5°C and 2°C, with a live countdown and every country.">
-  <meta name="keywords" content="global warming, climate change, global temperature, 1.5 degrees, Paris Agreement, temperature anomaly, Copernicus, heatwaves, warming clock">
+  <meta name="keywords" content="global warming, climate change, global temperature, 1.5 degrees, Paris Agreement, temperature anomaly, Copernicus, heatwaves, warming tracker">
   <!-- Languages: English at the plain address, the others with ?lang=. The script below picks the language before
        the first paint (?lang=, then the visitor's last choice, then the browser), sets <html lang dir>, points the
        canonical address at that language, and hides the page until the translation is in (clock-core translatePage). -->
-  <link rel="canonical" href="https://ramialbatal.github.io/warming-clock/">
-  <link rel="alternate" hreflang="en" href="https://ramialbatal.github.io/warming-clock/">
-  <link rel="alternate" hreflang="fr" href="https://ramialbatal.github.io/warming-clock/?lang=fr">
-  <link rel="alternate" hreflang="es" href="https://ramialbatal.github.io/warming-clock/?lang=es">
-  <link rel="alternate" hreflang="ar" href="https://ramialbatal.github.io/warming-clock/?lang=ar">
-  <link rel="alternate" hreflang="x-default" href="https://ramialbatal.github.io/warming-clock/">
+  <link rel="canonical" href="https://ramialbatal.github.io/global-warming-tracker/">
+  <link rel="alternate" hreflang="en" href="https://ramialbatal.github.io/global-warming-tracker/">
+  <link rel="alternate" hreflang="fr" href="https://ramialbatal.github.io/global-warming-tracker/?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://ramialbatal.github.io/global-warming-tracker/?lang=es">
+  <link rel="alternate" hreflang="ar" href="https://ramialbatal.github.io/global-warming-tracker/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://ramialbatal.github.io/global-warming-tracker/">
   <script>
     (function () {
       var ok = ["en", "fr", "es", "ar"], q = new URLSearchParams(location.search), saved = null, h = document.documentElement;
@@ -41,25 +41,25 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AI for things that matter">
-  <meta property="og:title" content="Warming Clock: how much hotter the world is, live">
+  <meta property="og:title" content="Global Warming Tracker: How Close Are We to the Paris Limits?">
   <meta property="og:description" content="The latest global temperature against the Paris limits of 1.5°C and 2°C, with a live countdown and every country.">
-  <meta property="og:url" content="https://ramialbatal.github.io/warming-clock/">
-  <meta property="og:image" content="https://ramialbatal.github.io/warming-clock/img/og-image.png">
+  <meta property="og:url" content="https://ramialbatal.github.io/global-warming-tracker/">
+  <meta property="og:image" content="https://ramialbatal.github.io/global-warming-tracker/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Warming Clock showing how much hotter the world is than before industry">
+  <meta property="og:image:alt" content="Global Warming Tracker showing how much hotter the world is than before industry">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Warming Clock: how much hotter the world is, live">
+  <meta name="twitter:title" content="Global Warming Tracker: How Close Are We to the Paris Limits?">
   <meta name="twitter:description" content="The latest global temperature against the Paris limits of 1.5°C and 2°C, with a live countdown and every country.">
-  <meta name="twitter:image" content="https://ramialbatal.github.io/warming-clock/img/og-image.png">
+  <meta name="twitter:image" content="https://ramialbatal.github.io/global-warming-tracker/img/og-image.png">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Warming Clock",
-    "alternateName": "Live Global Warming Clock",
-    "url": "https://ramialbatal.github.io/warming-clock/",
+    "name": "Global Warming Tracker",
+    "alternateName": "Live Global Global Warming Tracker",
+    "url": "https://ramialbatal.github.io/global-warming-tracker/",
     "description": "How much hotter the world is than before industry, from the latest Copernicus temperature data, against the Paris Agreement limits of 1.5°C and 2°C, with a live countdown at today's pace of warming and figures for major countries.",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Any (web browser)",
@@ -79,10 +79,10 @@
   </script>
   <!-- Open the connection to the data source early: the numbers come from there -->
   <link rel="preconnect" href="https://ourworldindata.org" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@10b93b009608fa8a97369f04c34776c7ddfd5984/clock-core.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f81a2034f3ee78049fa1c356f71df08e03261ed7/clock-core.css">
   <link rel="stylesheet" href="css/theme.css">
   <!-- clock-core is pinned to an exact commit; to upgrade, change it here, in the CSS link above and in package.json -->
-  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@10b93b009608fa8a97369f04c34776c7ddfd5984/clock-core.js" } }</script>
+  <script type="importmap">{ "imports": { "clock-core": "https://cdn.jsdelivr.net/gh/ramialbatal/clock-core@f81a2034f3ee78049fa1c356f71df08e03261ed7/clock-core.js" } }</script>
   <!-- If the page code can't load (CDN down, very old browser), show the error box instead of a spinner forever -->
   <script>
     function clockLoadFailed() {
@@ -104,7 +104,7 @@
   <canvas class="scene" aria-hidden="true"></canvas>
   <header class="top">
     <div class="wrap">
-      <h1 data-i18n="h.title">Warming Clock</h1>
+      <h1 data-i18n="h.title">Global Warming Tracker</h1>
       <p class="sub" data-i18n="h.sub">How much hotter the world is, and how close we are to the Paris limits</p>
       <div class="gas-bar">
         <button type="button" class="help-btn" data-open-help aria-haspopup="dialog">
@@ -116,7 +116,7 @@
 
   <noscript>
     <div class="status">
-      <p><strong>This live clock needs JavaScript.</strong></p>
+      <p><strong>This live tracker needs JavaScript.</strong></p>
       <p class="hint">It shows how much hotter the world is than before industry, from Copernicus temperature data,
         against the Paris Agreement limits of 1.5°C and 2°C, with figures for major countries.</p>
     </div>
@@ -235,20 +235,17 @@ countdown = (1.5 °C - long-term) ÷ warming per year</pre>
       <h3 data-i18n="help.cause.h">What causes it</h3>
       <p data-i18n="help.cause.p">Burning coal, oil and gas releases carbon dioxide and other gases that trap heat, like a blanket
         around the Earth. Warming stops only when the world's CO₂ emissions reach net zero. The
-        <a href="https://ramialbatal.github.io/emissions-clock/">Emissions Clock</a> shows them live.</p>
+        <a href="https://ramialbatal.github.io/co2-emissions-tracker/">CO₂ Emissions Tracker</a> shows them live.</p>
       <button type="button" class="done" data-close-help data-i18n="help.done">Got it</button>
     </div>
   </dialog>
 
   <footer class="wrap foot">
-    <p data-i18n="f.about"><strong>Warming Clock</strong> shows how much hotter the world and its countries are than before industry,
+    <p data-i18n="f.about">The <strong>Global Warming Tracker</strong> shows how much hotter the world and its countries are than before industry,
       from the latest official temperature data, against the limits the world agreed in Paris.</p>
-    <p data-i18n="f.related">See also the <a href="https://ramialbatal.github.io/emissions-clock/">Emissions Clock</a>,
-      the <a href="https://ramialbatal.github.io/renewables-clock/">Renewables Clock</a>, the
-      <a href="https://ramialbatal.github.io/jobs-clock/">Jobs Clock</a> and the
-      <a href="https://ramialbatal.github.io/peace-clock/">Peace Clock</a> · part of <a href="https://ramialbatal.github.io/">AI for things that matter</a></p>
+    <p data-i18n="f.related">See also: <a href="https://ramialbatal.github.io/co2-emissions-tracker/">CO₂ Emissions Tracker</a>, <a href="https://ramialbatal.github.io/renewable-energy-tracker/">Renewable Energy Tracker</a>, <a href="https://ramialbatal.github.io/unemployment-tracker/">Unemployment Tracker</a>, <a href="https://ramialbatal.github.io/peace-tracker/">Peace Tracker</a> · Part of <a href="https://ramialbatal.github.io/">AI for things that matter</a></p>
     <p data-i18n="f.links">Estimates only · data is pulled fresh on every visit ·
-      <a href="https://github.com/ramialbatal/warming-clock" rel="noopener">Source code</a></p>
+      <a href="https://github.com/ramialbatal/global-warming-tracker" rel="noopener">Source code</a></p>
   </footer>
 
 </body>

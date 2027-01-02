@@ -1,4 +1,4 @@
-# Contributing to the Warming Clock
+# Contributing to the Global Warming Tracker
 
 Thanks for helping! Improvements of all sizes are welcome: a new country, a better data source, a clearer explanation,
 a bug fix.
@@ -36,7 +36,7 @@ The same checks run automatically on every pull request, and once a week to catc
 | `js/app.js` | Loading data, building the page, the live ticker. |
 | `js/actions.js` | "What can I do?": three sourced actions; their words are the `act.*` keys in `js/i18n/`. |
 | `js/scene.js` | The animated picture behind the header (run by clock-core's `startScene`). |
-| `css/theme.css` | Colours and styles specific to this clock. |
+| `css/theme.css` | Colours and styles specific to this page. |
 | `index.html` | Page text, method section, sources. |
 
 Shared helpers and styles come from [clock-core](https://github.com/ramialbatal/clock-core), pinned to an exact commit in

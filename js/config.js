@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Warming Clock settings: data sources, the Paris limits and countries.
+ * Global Warming Tracker settings: data sources, the Paris limits and countries.
  * Change things here first; the code reads everything from this object.
  *
  * Data is fetched live in the browser from Our World in Data's grapher API (`Access-Control-Allow-Origin: *`):
