@@ -21,7 +21,7 @@
     "og-image": "node scripts/og-image.js"
   },
   "devDependencies": {
-    "data-story-kit": "github:ramialbatal/data-story-kit#3e9afe7207bdaea9667e903ab101d9dc40dc1711",
+    "data-story-kit": "github:ramialbatal/data-story-kit#c1cddff17885a763e3de18cc15521d149343db7c",
     "playwright": "1.48.2",
     "typescript": "5.6.3"
   },
